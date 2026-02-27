@@ -1,0 +1,157 @@
+// =========================================
+// ПЕРЕМЕННЫЕ (минимум 2)
+// =========================================
+$primary-color: #3498db;        // Основной цвет
+$secondary-color: #2c3e50;       // Дополнительный цвет
+$danger-color: #e74c3c;           // Цвет для скидки
+$border-radius: 12px;             // Радиус скругления
+$box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+
+// =========================================
+// МИКСИНЫ (минимум 1)
+// =========================================
+@mixin text-truncate($lines: 2) {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  display: -webkit-box;
+  -webkit-line-clamp: $lines;
+  -webkit-box-orient: vertical;
+  line-clamp: $lines; // стандартное свойство для совместимости
+}
+
+@mixin button-styles($bg-color) {
+  background-color: $bg-color;
+  color: white;
+  border: none;
+  padding: 10px 20px;
+  border-radius: 6px;
+  cursor: pointer;
+  font-weight: 500;
+  transition: all 0.3s ease;
+  
+  &:hover {
+    background-color: darken($bg-color, 10%);
+    transform: translateY(-2px);
+    box-shadow: 0 5px 15px rgba($bg-color, 0.4);
+  }
+}
+
+// =========================================
+// ОБЩИЕ СТИЛИ
+// =========================================
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+  background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+  min-height: 100vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 20px;
+}
+
+.container {
+  display: flex;
+  gap: 30px;
+  flex-wrap: wrap;
+  justify-content: center;
+  max-width: 1200px;
+  margin: 0 auto;
+}
+
+// =========================================
+// КАРТОЧКА ТОВАРА (с вложенными селекторами)
+// =========================================
+.product-card {
+  width: 320px;
+  background: white;
+  border-radius: $border-radius;
+  overflow: hidden;
+  box-shadow: $box-shadow;
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+  
+  &:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 8px 24px rgba(0, 0, 0, 0.15);
+    
+    .product-card__image img {
+      transform: scale(1.05);
+    }
+  }
+  
+  // Изображение (вложенная структура)
+  &__image {
+    position: relative;
+    width: 100%;
+    height: 200px;
+    overflow: hidden;
+    
+    img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      transition: transform 0.5s ease;
+    }
+  }
+  
+  // Контент (вложенная структура)
+  &__content {
+    padding: 20px;
+  }
+  
+  &__title {
+    margin: 0 0 10px 0;
+    font-size: 20px;
+    color: $secondary-color;
+    font-weight: 600;
+  }
+  
+  &__description {
+    margin: 0 0 15px 0;
+    font-size: 14px;
+    color: #666;
+    line-height: 1.5;
+    @include text-truncate(3);
+  }
+  
+  &__footer {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    flex-wrap: wrap;
+  }
+  
+  &__price {
+    font-size: 24px;
+    font-weight: bold;
+    color: $primary-color;
+  }
+  
+  &__old-price {
+    font-size: 14px;
+    color: #999;
+    text-decoration: line-through;
+  }
+  
+  &__button {
+    @include button-styles($primary-color);
+    margin-left: auto;
+    font-size: 14px;
+  }
+  
+  // Модификатор для карточки со скидкой
+  &--sale {
+    .product-card__price {
+      color: $danger-color;
+    }
+    
+    .product-card__button {
+      @include button-styles($danger-color);
+    }
+  }
+}
